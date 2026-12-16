@@ -4,6 +4,7 @@ import SearchInput from "./SearchInput";
 import { AgGridReact } from "ag-grid-react";
 import type { IRowData, SelectedId } from "./types";
 import CardModal from "./CardModal";
+import CardCountChip from "./CardCountChip";
 
 function App() {
 	const [selectedId, setSelectedId] = useState<SelectedId>("");
@@ -22,7 +23,7 @@ function App() {
 					<p
 						style={{
 							margin: "5px 10px",
-							fontSize: "7pt",
+							fontSize: "12pt",
 						}}
 					>
 						Do I Have That Card?
@@ -32,15 +33,22 @@ function App() {
 
 				<div
 					style={{
-						borderBottom: "1px solid slateblue",
-						margin: "0px 10px 10px 10px",
+						borderBottom: "1px solid #65ffa2",
+						margin: "0px 10px 5px 10px",
 					}}
 				></div>
+				{/* <CardCountChip ref={tableRef} />
+				<div
+					style={{
+						borderBottom: "1px solid #65ffa2",
+						margin: "0px 10px 5px 10px",
+					}}
+				></div> */}
 				<div
 					className="flex"
 					id="content-container"
 					style={{
-						height: "calc(100vh - 55px)",
+						height: "calc(100vh - 95px)",
 						margin: "5px 10px",
 					}}
 				>

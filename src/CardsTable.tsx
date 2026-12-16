@@ -59,12 +59,14 @@ const CardsTable = forwardRef<AgGridReact<IRowData>, CardsTableProps>(
 					theme={themeBalham
 						.withPart(colorSchemeDarkWarm)
 						.withParams({
-							fontFamily: `"Press Start 2P", system-ui`, // Default font for the whole grid
-							fontSize: "7pt",
+							// fontFamily: `"Press Start 2P", system-ui`, // Default font for the whole grid
+							fontSize: "8pt",
 							backgroundColor: "#1a1a1a",
 							accentColor: "slateblue",
-							textColor: "slateblue",
-							headerTextColor: "slateblue",
+							// textColor: "#a5ffc9 ",
+							// textColor: "#e4ffef",
+							textColor: "#65ffa2",
+							headerTextColor: "#65ffa2",
 						})}
 					onRowClicked={(params) => {
 						if (params.data?.id !== undefined) {

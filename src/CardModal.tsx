@@ -23,7 +23,6 @@ const CardModal = ({ selectedId }: { selectedId: SelectedId }) => {
 	};
 
 	useEffect(() => {
-		console.log(selectedId);
 		if (selectedId && selectedId.length) {
 			setData({});
 			fetch(`https://api.scryfall.com/cards/${selectedId}`, {
