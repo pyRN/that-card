@@ -4,7 +4,7 @@ import SearchInput from "./SearchInput";
 import { AgGridReact } from "ag-grid-react";
 import type { IRowData, SelectedId } from "./types";
 import CardModal from "./CardModal";
-import CardCountChip from "./CardCountChip";
+// import CardCountChip from "./CardCountChip";
 
 function App() {
 	const [selectedId, setSelectedId] = useState<SelectedId>("");
