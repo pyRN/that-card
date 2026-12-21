@@ -2,13 +2,14 @@ import { useState, useRef } from "react";
 import CardsTable from "./CardsTable";
 import SearchInput from "./SearchInput";
 import { AgGridReact } from "ag-grid-react";
-import type { IRowData, SelectedId } from "./types";
+import type { IRowData, SelectedId, FilteredCards } from "./types";
 import CardModal from "./CardModal";
-// import CardCountChip from "./CardCountChip";
 
 function App() {
 	const [selectedId, setSelectedId] = useState<SelectedId>("");
+	const [filteredCards, setFilteredCards] = useState<FilteredCards>([]);
 	const tableRef = useRef<AgGridReact<IRowData>>(null);
+
 	return (
 		<>
 			<div
@@ -28,22 +29,17 @@ function App() {
 					>
 						Do I Have That Card?
 					</p>
-					<SearchInput ref={tableRef} />
+					<SearchInput
+						ref={tableRef}
+						setFilteredCards={setFilteredCards}
+					/>
 				</div>
-
 				<div
 					style={{
 						borderBottom: "1px solid #65ffa2",
 						margin: "0px 10px 5px 10px",
 					}}
 				></div>
-				{/* <CardCountChip ref={tableRef} />
-				<div
-					style={{
-						borderBottom: "1px solid #65ffa2",
-						margin: "0px 10px 5px 10px",
-					}}
-				></div> */}
 				<div
 					className="flex"
 					id="content-container"
@@ -52,7 +48,11 @@ function App() {
 						margin: "5px 10px",
 					}}
 				>
-					<CardsTable setSelectedId={setSelectedId} ref={tableRef} />
+					<CardsTable
+						setSelectedId={setSelectedId}
+						ref={tableRef}
+						filteredCards={filteredCards}
+					/>
 				</div>
 				<CardModal selectedId={selectedId} />
 			</div>
