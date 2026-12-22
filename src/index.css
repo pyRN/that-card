@@ -10,16 +10,23 @@ body {
 
 #card-modal {
 	position: fixed;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
+	width: 100%;
+	height: 100%;
+	background-color: rgba(26, 26, 26, 0.9); /* Semi-transparent black */
+	z-index: 1000;
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: center;
+	align-items: center;
+}
+
+#card-modal-content {
 	width: 350px;
 	height: 100%;
 	max-height: 650px;
-	background-color: rgb(26, 26, 26); /* Semi-transparent black */
 	border: 1px solid #65ffa2;
 	border-radius: 8px;
-	z-index: 1000;
+	z-index: 1001;
 	display: flex !important;
 	flex-direction: column !important;
 	justify-content: space-between;
@@ -72,7 +79,7 @@ body {
 	border: 1px solid #65ffa2;
 	border-radius: 5px;
 	color: #65ffa2;
-	margin: 5px 10px 5px 0px !important;
+	margin: 5px 5px 5px 0px !important;
 	padding: 5px;
 	/* font-family: "Press Start 2P", system-ui; */
 	font-size: 7pt;
@@ -85,6 +92,75 @@ body {
 }
 
 #search-input::placeholder {
+	color: #65ffa2;
+}
+
+input-container {
+	display: flex;
+	align-items: center;
+	/* border: 1px solid #ccc;
+	border-radius: 4px;
+	padding: 4px 8px;
+	width: 250px; */
+}
+
+.input-container input {
+	border: none;
+	outline: none;
+	flex: 1;
+	font-size: 14px;
+}
+
+.search-button {
+	font-size: 14px;
+	background-color: #65ffa2;
+	color: #1a1a1a;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.dropdown-container {
+	position: relative;
+	margin: 5px 10px 5px 0px;
+	padding: 5px;
+}
+
+.dropdown-trigger {
+	font-size: 14px;
+	background-color: #65ffa2;
+	color: #1a1a1a;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.dropdown-menu {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	top: 100%;
+	right: 0;
+	width: 150px;
+	background-color: #1a1a1a;
+	color: #65ffa2;
+	border: 1px solid #65ffa2;
+	border-radius: 8px;
+	z-index: 1000;
+	margin: 0px;
+	padding: 2px;
+}
+
+.dropdown-item {
+	width: 100%;
+}
+
+.dropdown-item:hover {
+	background-color: #1a1a1a;
+}
+
+input[type="radio"] {
+	accent-color: #65ffa2;
 	color: #65ffa2;
 }
 
