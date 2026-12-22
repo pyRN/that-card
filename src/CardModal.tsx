@@ -1,21 +1,19 @@
-import { useState, useEffect, forwardRef } from "react";
-import { AgGridReact } from "ag-grid-react";
+import { useState, useEffect } from "react";
 import type {
 	Card,
-	SelectedId,
 	Titles,
 	Legalities,
+	SelectedId,
 	SetSelectedId,
-	IRowData,
 } from "./types";
 
-const CardModal = forwardRef<
-	AgGridReact<IRowData>,
-	{
-		selectedId: SelectedId;
-		setSelectedId: SetSelectedId;
-	}
->(({ setSelectedId, selectedId }, ref) => {
+const CardModal = ({
+	setSelectedId,
+	selectedId,
+}: {
+	setSelectedId: SetSelectedId;
+	selectedId: SelectedId;
+}) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [side, setSide] = useState(true);
 	const [data, setData] = useState<Partial<Card>>({});
@@ -172,6 +170,6 @@ const CardModal = forwardRef<
 			</div>
 		</div>
 	) : null;
-});
+};
 
 export default CardModal;
