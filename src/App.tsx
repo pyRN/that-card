@@ -32,6 +32,7 @@ function App() {
 					<SearchInput
 						ref={tableRef}
 						setFilteredCards={setFilteredCards}
+						setSelectedId={setSelectedId}
 					/>
 				</div>
 				<div
@@ -54,7 +55,10 @@ function App() {
 						filteredCards={filteredCards}
 					/>
 				</div>
-				<CardModal selectedId={selectedId} />
+				<CardModal
+					selectedId={selectedId}
+					setSelectedId={setSelectedId}
+				/>
 			</div>
 		</>
 	);

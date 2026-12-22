@@ -73,6 +73,9 @@ export interface Prices {
 export interface ImageUris {
 	normal: string;
 }
-export type SelectedId = string;
 
+export type SelectedId = string;
 export type SetSelectedId = Dispatch<SetStateAction<SelectedId>>;
+
+export type FilteredCards = string[];
+export type SetFilteredCards = Dispatch<SetStateAction<FilteredCards>>;

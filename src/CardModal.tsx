@@ -1,7 +1,21 @@
-import { useState, useEffect } from "react";
-import type { Card, SelectedId, Titles, Legalities } from "./types";
+import { useState, useEffect, forwardRef } from "react";
+import { AgGridReact } from "ag-grid-react";
+import type {
+	Card,
+	SelectedId,
+	Titles,
+	Legalities,
+	SetSelectedId,
+	IRowData,
+} from "./types";
 
-const CardModal = ({ selectedId }: { selectedId: SelectedId }) => {
+const CardModal = forwardRef<
+	AgGridReact<IRowData>,
+	{
+		selectedId: SelectedId;
+		setSelectedId: SetSelectedId;
+	}
+>(({ setSelectedId, selectedId }, ref) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [side, setSide] = useState(true);
 	const [data, setData] = useState<Partial<Card>>({});
@@ -24,30 +38,34 @@ const CardModal = ({ selectedId }: { selectedId: SelectedId }) => {
 
 	useEffect(() => {
 		if (selectedId && selectedId.length) {
-			setData({});
-			fetch(`https://api.scryfall.com/cards/${selectedId}`, {
-				method: "GET",
-				headers: {
-					"User-Agent": "MyMtgProject/1.0",
-					Accept: "application/json",
-				},
-			})
-				.then((response) => {
-					if (response.status === 200) {
-						return response.json();
-					}
-					return null;
+			if (selectedId === data.id) {
+				setIsOpen(true);
+			} else {
+				setData({});
+				fetch(`https://api.scryfall.com/cards/${selectedId}`, {
+					method: "GET",
+					headers: {
+						"User-Agent": "MyMtgProject/1.0",
+						Accept: "application/json",
+					},
 				})
-				.then((results) => {
-					if (results) {
-						setData(results);
-					}
-				})
-				.catch((err) => {
-					console.error("Error fetching card: ", err);
-				});
+					.then((response) => {
+						if (response.status === 200) {
+							return response.json();
+						}
+						return null;
+					})
+					.then((results) => {
+						if (results) {
+							setData(results);
+						}
+					})
+					.catch((err) => {
+						console.error("Error fetching card: ", err);
+					});
 
-			setIsOpen(true);
+				setIsOpen(true);
+			}
 		}
 	}, [selectedId]);
 
@@ -142,12 +160,18 @@ const CardModal = ({ selectedId }: { selectedId: SelectedId }) => {
 						</div>
 					</div>
 				</div>
-				<button onClick={() => setIsOpen(false)} className="btn">
+				<button
+					onClick={() => {
+						setSelectedId("");
+						setIsOpen(false);
+					}}
+					className="btn"
+				>
 					Close
 				</button>
 			</div>
 		</div>
 	) : null;
-};
+});
 
 export default CardModal;
