@@ -106,6 +106,8 @@ const CardModal = ({
 						style={{
 							height: "350px",
 							width: "250px",
+							border: "1px solid #65ffa2",
+							borderRadius: "8px",
 						}}
 					/>
 
@@ -117,6 +119,9 @@ const CardModal = ({
 							<button
 								className="btn"
 								onClick={() => setSide((prev) => !prev)}
+								style={{
+									margin: "5px",
+								}}
 							>
 								Flip
 							</button>
@@ -129,9 +134,21 @@ const CardModal = ({
 						<p className="card-text m-10">
 							{`Prices: $${data.prices?.usd || 0} / $${data.prices?.usd_foil || 0} (Foil) / $${data.prices?.usd_etched || 0} (Etched)`}
 						</p>
-						<div className="flex-column center m-5">
+						<div
+							className="flex-column center m-5"
+							style={{ width: "100%" }}
+						>
 							<p className="card-text">{`Legality:`}</p>
-							<div className="flex centetwrap">
+							<div
+								className="flex centerwrap"
+								style={{
+									border: "1px solid #65ffa2",
+									borderRadius: "8px",
+									width: "100%",
+									display: "flex",
+									justifyContent: "space-around",
+								}}
+							>
 								<div className="flex-column m-5">
 									<p className="card-text">
 										{`${titles["commander" as keyof Titles]}: ${data.legalities !== undefined ? legalities[data.legalities["commander" as keyof typeof data.legalities] as keyof Legalities] : ""}`}
